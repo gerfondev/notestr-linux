@@ -32,4 +32,4 @@ La revue de la fermeture des dépendances système/native n’est pas exhaustive
 
 ## Validation restante
 
-L’utilisateur a confirmé le fonctionnement de la synchronisation Linux ; les contrôles UI/Xvfb et PDF restent des limites documentées. La publication GitHub n’est pas encore effectuée.
+L’utilisateur a confirmé le fonctionnement de la synchronisation Linux ; les contrôles UI/Xvfb et PDF restent des limites documentées. Publication GitHub Linux effectuée le 5 décembre 2026 : commit `43bad9a`, tag `v4.1.2`, [release publique](https://github.com/gerfondev/notestr-linux/releases/tag/v4.1.2). L’AppImage, la wheel et les sommes SHA-256 ont été téléchargées anonymement ; les empreintes publiques correspondent aux paquets contrôlés (AppImage `1f3589b6ab7ded64e73e243f1b55736d305717d97452e18078b598c1eee0d6b4`, wheel `b7aeb440e3bd03ada58b0cf23f6d4c856cf7a00ba231482a20db4dfc73c3e18b`).
