@@ -3,7 +3,7 @@
 
 Requires the Ubuntu webkit2gtk build dependencies, cmake, ninja-build and lld.
 No packages are installed by this script. Download the official source archive from
-https://webkitgtk.org/releases/webkitgtk-2.54.3.tar.xz before running it.
+https://webkitgtk.org/releases/webkitgtk-2.54.4.tar.xz before running it.
 The output is a DESTDIR installation tree, not a system installation.
 """
 import argparse
@@ -13,8 +13,8 @@ from pathlib import Path
 import subprocess
 import tarfile
 
-VERSION = '2.54.3'
-SHA256 = '2779c1b46f88762e8400650271ba14452dc4e30b37059981552d8b562b7d0862'
+VERSION = '2.54.4'
+SHA256 = 'de57254e61b024d60f2a17455c7bcee50722a118f2b623afa0ad42ad1d2c0b6d'
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('archive', type=Path)
 parser.add_argument('workspace', type=Path)
@@ -31,9 +31,13 @@ cursor_source = source_tree / 'Source/WebKit/UIProcess/API/gtk/WebKitWebViewBase
 cursor_text = cursor_source.read_text()
 cursor_old = '    auto& platformImage = nativeImage->platformImage();\n'
 cursor_new = '    auto platformImage = nativeImage->platformImage();\n'
-if cursor_text.count(cursor_old) != 1:
-    raise SystemExit('Unexpected WebKit cursor source; refusing to apply the reviewed local patch')
-cursor_source.write_text(cursor_text.replace(cursor_old, cursor_new, 1))
+if cursor_text.count(cursor_old) == 1:
+    cursor_source.write_text(cursor_text.replace(cursor_old, cursor_new, 1))
+elif cursor_text.count(cursor_new) == 1:
+    # WebKitGTK 2.54.4 already contains the safe value-copy behavior.
+    pass
+else:
+    raise SystemExit('Unexpected WebKit cursor source; refusing an unreviewed patch')
 options = {
     'PORT': 'GTK', 'CMAKE_BUILD_TYPE': 'Release', 'CMAKE_INSTALL_PREFIX': '/usr',
     'CMAKE_INSTALL_LIBDIR': 'lib/x86_64-linux-gnu',

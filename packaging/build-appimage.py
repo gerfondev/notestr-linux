@@ -24,7 +24,7 @@ parser.add_argument('runtime', type=Path)
 parser.add_argument('--native-debs', type=Path,
                     help='Directory of trusted Ubuntu updates downloaded with apt-get download')
 parser.add_argument('--webkit-install', type=Path, required=True,
-                    help='Reviewed WebKitGTK 2.54.3 DESTDIR built with build-webkit.py')
+                    help='Reviewed WebKitGTK 2.54.4 DESTDIR built with build-webkit.py')
 parser.add_argument('--webkit-runtime-root', type=Path, required=True, help='Reviewed Ubuntu build root for additional ELF dependencies')
 parser.add_argument('--dependency-python', type=Path,
                     default=ROOT / '.venv/bin/python',
@@ -112,6 +112,13 @@ print(json.dumps(files))
         if (Path(source).exists() and not relative.endswith('.pyc')
                 and not {'__pycache__', 'tests', 'test', 'SelfTest'}.intersection(Path(relative).parts)):
             copy(source, f'{site}/{relative}')
+    # Keep package submodules that are missing from some wheel RECORD manifests.
+    # websockets.asyncio is used by relay.py and must be present in the AppImage.
+    websockets_package = Path(subprocess.check_output(
+        [str(args.dependency_python.absolute()), '-c',
+         'import pathlib, websockets; print(pathlib.Path(websockets.__file__).parent)'],
+        cwd=ROOT, text=True).strip())
+    copy(websockets_package, f'{site}/websockets')
     # Omit private-key-shaped upstream documentation examples from distribution metadata.
     # This does not alter package code, dependency headers or separate licence files.
     for metadata in (app / site).glob('*.dist-info/METADATA'):

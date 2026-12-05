@@ -39,7 +39,7 @@ def test_both_sanitizers_use_maintained_external_dompurify():
     assert 't(e.DOMPurify)' in bundle
     assert 'require(\"dompurify\")' in bundle
     assert 'DOMPurify 2.3.3' not in bundle
-    assert '3.4.16' in (ASSETS / 'purify.min.js').read_text()[:300]
+    assert '3.5.1' in (ASSETS / 'purify.min.js').read_text()[:300]
 
 
 def test_gplv3_license_is_available_in_source_and_asset():
